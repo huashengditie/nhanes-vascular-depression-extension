@@ -1,0 +1,10 @@
+variable,reason
+animal_fluency,>20% missing
+cerad_recall,>20% missing
+cerad_total,>20% missing
+chol_ldl,>20% missing
+current_drinker,>20% missing
+drinks_per_day,>20% missing
+dsst,>20% missing
+hscrp,>20% missing
+triglycerides,>20% missing

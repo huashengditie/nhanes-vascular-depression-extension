@@ -1,0 +1,151 @@
+cff-version: 1.2.0
+message: "If you use these analysis outputs, please cite them as below."
+type: dataset
+title: "NHANES 2011–2018 extension of an explainable vascular-depression ML pipeline"
+abstract: >-
+  A methodological extension of Zhang et al., BMC Medicine 2025;23:448,
+  transporting an explainable machine-learning pipeline for vascular
+  depression from a hospital case-control series to the survey-weighted
+  National Health and Nutrition Examination Survey (NHANES), cycles 2011–2018.
+authors:
+  - given-names: Baoyi
+    family-names: Huang
+license: CC-BY-4.0
+repository-code: "https://github.com/huashengditie/nhanes-vascular-depression-extension"
+keywords:
+  - nhanes
+  - machine-learning
+  - epidemiology
+  - depression
+  - shap
+  - survey-weighted
+  - reproducible-research
+references:
+  - type: article
+    title: "Identification and validation of an explainable machine learning model for vascular depression diagnosis in the older adults: a multicenter cohort study"
+    authors:
+      - family-names: Zhang
+        given-names: R
+      - family-names: Li
+        given-names: T
+      - family-names: Fan
+        given-names: F
+      - name: "et al."
+    journal: "BMC Medicine"
+    year: 2025
+    volume: 23
+    start: 448
+    doi: 10.1186/s12916-025-04283-9
+    license: CC-BY-NC-ND-4.0
+    notes: "Source pipeline. No material from this article is reproduced in this repository."
+  - type: data
+    title: "National Health and Nutrition Examination Survey, cycles 2011–2018"
+    authors:
+      - name: "National Center for Health Statistics, Centers for Disease Control and Prevention"
+    notes: "Data source. Public domain."
+  - type: article
+    title: "The PHQ-9: validity of a brief depression severity measure"
+    authors:
+      - family-names: Kroenke
+        given-names: K
+      - family-names: Spitzer
+        given-names: RL
+      - family-names: Williams
+        given-names: JBW
+    journal: "J Gen Intern Med"
+    year: 2001
+    volume: 16
+    start: 606
+    end: 613
+    doi: 10.1046/j.1525-1497.2001.016009606.x
+  - type: article
+    title: "New creatinine- and cystatin C-based equations to estimate GFR without race"
+    authors:
+      - family-names: Inker
+        given-names: LA
+      - family-names: Eneanya
+        given-names: ND
+      - family-names: Coresh
+        given-names: J
+      - name: "et al."
+    journal: "N Engl J Med"
+    year: 2021
+    volume: 385
+    start: 1737
+    end: 1749
+    doi: 10.1056/NEJMoa2102953
+    notes: "eGFR (CKD-EPI 2021)"
+  - type: article
+    title: "Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach"
+    authors:
+      - family-names: DeLong
+        given-names: ER
+      - family-names: DeLong
+        given-names: DM
+      - family-names: Clarke-Pearson
+        given-names: DL
+    journal: "Biometrics"
+    year: 1988
+    volume: 44
+    start: 837
+    end: 845
+    identifiers:
+      - type: other
+        value: "PMID:3203132"
+        description: "PubMed ID"
+    notes: "AUROC comparison"
+  - type: article
+    title: "Decision curve analysis: a novel method for evaluating prediction models"
+    authors:
+      - family-names: Vickers
+        given-names: AJ
+      - family-names: Elkin
+        given-names: EB
+    journal: "Med Decis Making"
+    year: 2006
+    volume: 26
+    start: 565
+    end: 574
+    doi: 10.1177/0272989X06295361
+    notes: "Net benefit"
+  - type: conference-paper
+    title: "A unified approach to interpreting model predictions"
+    authors:
+      - family-names: Lundberg
+        given-names: SM
+      - family-names: Lee
+        given-names: S-I
+    collection-title: "Advances in Neural Information Processing Systems"
+    year: 2017
+    volume: 30
+    start: 4765
+    end: 4774
+    notes: "SHAP"
+  - type: software
+    title: "scikit-learn"
+    version: "1.9.1"
+    authors:
+      - family-names: Pedregosa
+      - name: "et al."
+    notes: "Cited as Pedregosa et al., JMLR 2011;12:2825–2830"
+  - type: software
+    title: "XGBoost"
+    version: "3.4.2"
+    authors:
+      - family-names: Chen
+      - family-names: Guestrin
+    notes: "Cited as Chen & Guestrin, KDD 2016"
+  - type: software
+    title: "LightGBM"
+    version: "4.7.0"
+    authors:
+      - family-names: Ke
+      - name: "et al."
+    notes: "Cited as Ke et al., NeurIPS 2017"
+  - type: software
+    title: "statsmodels"
+    version: "0.15.0"
+    authors:
+      - family-names: Seabold
+      - family-names: Perktold
+    notes: "Cited as Seabold & Perktold, SciPy 2010"

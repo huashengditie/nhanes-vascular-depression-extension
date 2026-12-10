@@ -1,0 +1,7 @@
+*.xpt
+*.parquet
+*.pkl
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+GITHUB_UPLOAD_PROMPT.md
