@@ -1,0 +1,5 @@
+model,feature_set,internal_2011_2014_AUROC_w,external_2015_2018_AUROC_w,external_AUPRC_w,drop
+LightGBM,all 55 features,0.757,0.755,0.24,0.002
+LightGBM,reduced 8 features,0.768,0.752,0.246,0.016
+XGBoost,all 55 features,0.759,0.763,0.25,-0.003
+XGBoost,reduced 8 features,0.773,0.754,0.269,0.019

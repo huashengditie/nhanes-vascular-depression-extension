@@ -1,0 +1,26 @@
+file,bytes,description
+GITHUB_UPLOAD_PROMPT.md,4497,Prompt for publishing this folder to GitHub
+NEXT_STEPS_PROPOSAL_bilingual.md,15581,"Five routes to non-null outcomes, with one already tested; English + 中文"
+README.md,7805,"Repository front page: summary, provenance, references, caveats"
+REPORT.md,10113,"Full methods, results and limitations (English)"
+WALKTHROUGH_bilingual.md,15138,"Ten-stage project walkthrough, English + 中文"
+data/download_log.csv,2289,Provenance of every NHANES component pulled
+data/excluded_variables.csv,248,Variables dropped for >20% missingness
+data/features.csv,691,The 55 modelling features
+data/nhanes_vadep_analytic.csv,2426652,"Analytic dataset: 6,674 rows, 55 features, PHQ-9, outcome, survey design variables"
+figures/fig1_shap_reduction.png,155980,SHAP ranking and sequential forward selection
+figures/fig2_calibration_dca.png,168285,"Calibration and decision curve, held-out 2015-2018 cycles"
+tables/sfs_curve.csv,4533,Weighted AUROC against number of features retained
+tables/shap_importance.csv,1681,Mean |SHAP| for all 55 features
+tables/table10_symptom_dimension_test.csv,282,Vascular-block increment by PHQ-9 symptom dimension
+tables/table1_cohort_characteristics.csv,996,Survey-weighted cohort characteristics by case status
+tables/table2_model_performance.csv,590,Six-algorithm comparison with design-based 95% CIs
+tables/table3_delong.csv,390,DeLong and design-bootstrap comparisons against the best model
+tables/table4_temporal_validation.csv,298,"Train 2011-2014, test 2015-2018"
+tables/table5_calibration.csv,615,"Calibration slope, intercept, Brier, before and after isotonic"
+tables/table6_decision_curve.csv,3001,Net benefit across threshold probabilities
+tables/table7_ablation.csv,513,Nested feature-block ablation
+tables/table7b_leave_one_block_out.csv,233,Leave-one-block-out losses
+tables/table8_restricted_blocks.csv,225,"hs-CRP, cognition and fasting lipids in their own subsamples"
+tables/table9_case_definition.csv,153,Vascular stratum versus all adults >=60
+tables/table9b_shap_rank_comparison.csv,247,SHAP rank concordance across case definitions

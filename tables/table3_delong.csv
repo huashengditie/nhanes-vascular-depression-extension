@@ -1,0 +1,6 @@
+comparison,dAUROC_unweighted,p_DeLong,dAUROC_weighted,d_95CI,p_designboot
+XGBoost vs LightGBM,0.002,0.55,0.003,"(-0.005, 0.009)",0.492
+XGBoost vs RandomForest,0.111,0,0.093,"(0.069, 0.116)",0.001
+XGBoost vs ExtraTrees,0.074,9.9e-13,0.069,"(0.044, 0.091)",0.001
+XGBoost vs AdaBoost,0.034,2.1e-06,0.03,"(0.017, 0.043)",0.001
+XGBoost vs Bagging,0.013,0.024,0.006,"(-0.007, 0.019)",0.374

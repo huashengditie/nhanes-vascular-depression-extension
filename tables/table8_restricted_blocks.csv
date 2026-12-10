@@ -1,0 +1,4 @@
+restricted_block,n,cases,AUROC_w_without,AUROC_w_with,increment
+hs-CRP (2015-2018 only),2366,232,0.775,0.775,-0.0
+cognition (2011-2014 only),2005,209,0.76,0.764,0.004
+fasting lipids (subsample),2124,226,0.759,0.765,0.006
