@@ -1,0 +1,10 @@
+variable,missing_fraction,reason
+drinks_per_day,0.457,>20% missing
+chol_ldl,0.548,>20% missing
+triglycerides,0.544,>20% missing
+hscrp,0.506,>20% missing
+cerad_total,0.545,>20% missing
+cerad_recall,0.545,>20% missing
+animal_fluency,0.547,>20% missing
+dsst,0.559,>20% missing
+current_drinker,0.168,force_exclude (documented as excluded; see config)

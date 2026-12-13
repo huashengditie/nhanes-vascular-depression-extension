@@ -1,0 +1,7 @@
+step,n
+NHANES 2011-2018 participants,39156
+aged >= 60,7683
+positive MEC examination weight,7299
+complete PHQ-9,6674
+vascular stratum (>= 2 components),4725
+  of whom PHQ-9 >= 10,490
