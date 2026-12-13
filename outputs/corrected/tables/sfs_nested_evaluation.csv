@@ -1,0 +1,6 @@
+fold,k,features
+0,5,trouble_sleep;income_pir;sleep_hours;education_CollegeGrad;age
+1,7,trouble_sleep;income_pir;sleep_hours;vb_count;age;bmi;education_CollegeGrad
+2,5,trouble_sleep;income_pir;sleep_hours;age;sex_Male
+3,6,trouble_sleep;income_pir;sleep_hours;vb_count;age;education_CollegeGrad
+4,7,trouble_sleep;income_pir;sleep_hours;vb_count;age;education_CollegeGrad;phys_active

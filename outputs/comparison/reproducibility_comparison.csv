@@ -1,0 +1,24 @@
+experiment,previously_reported,replication,replication_difference,replication_status,corrected,corrected_difference,corrected_status
+Total analytic cohort (n),6674,6674,0.0,reproduced,6674,0.0,reproduced
+High vascular burden cohort (n),4725,4725,0.0,reproduced,4725,0.0,reproduced
+Screening-positive cases in stratum (n),490,490,0.0,reproduced,490,0.0,reproduced
+Weighted prevalence in stratum,0.08806007587811575,0.08806007587811575,0.0,reproduced,0.08806007587811575,0.0,reproduced
+XGBoost weighted AUROC (nested CV),0.772,0.7815,0.009499999999999953,approximately reproduced,0.7824,0.010399999999999965,approximately reproduced
+LightGBM weighted AUROC (nested CV),0.769,0.7801,0.011099999999999999,approximately reproduced,0.7815,0.012499999999999956,approximately reproduced
+Bagging weighted AUROC (nested CV),0.766,0.732,-0.03400000000000003,not reproduced,0.7316,-0.034399999999999986,not reproduced
+AdaBoost weighted AUROC (nested CV),0.743,0.7522,0.009199999999999986,approximately reproduced,0.7521,0.009099999999999997,approximately reproduced
+Extra Trees weighted AUROC (nested CV),0.703,0.7774,0.07440000000000002,not reproduced,0.7773,0.07430000000000003,not reproduced
+Random Forest weighted AUROC (nested CV),0.679,0.7728,0.0938,not reproduced,0.7723,0.09329999999999994,not reproduced
+"SHAP-ranked curve, top-8 features, CV AUROC",0.7746993875044884,0.7822889277911984,0.007589540286709995,approximately reproduced,0.7796493134165239,0.004949925912035469,reproduced
+Selected reduced model AUROC (k chosen by plateau rule),0.7746993875044884,0.7815741860122547,0.006874798507766289,approximately reproduced,0.7690287257977126,-0.00567066170677577,approximately reproduced
+Number of features selected (k),8,7,-1.0,not reproduced,8,0.0,reproduced
+"Temporal XGBoost AUROC (2015-2018, all features)",0.763,0.7583291268490167,-0.004670873150983357,reproduced,0.747531797541384,-0.01546820245861602,approximately reproduced
+"Temporal XGBoost AUROC (2015-2018, reduced)",0.754,0.7449454749390468,-0.009054525060953167,approximately reproduced,0.745501561385988,-0.008498438614012005,approximately reproduced
+Demographics-only AUROC,0.7040599140028543,0.7084962644127923,0.004436350409938061,reproduced,0.7094438110787332,0.005383897075878941,approximately reproduced
+Demographics + lifestyle AUROC,0.7806757864130787,0.7843623206281966,0.003686534215117887,reproduced,0.7840838122410152,0.003408025827936534,reproduced
+Vascular-block incremental AUROC,-0.0021468568595368,6.13557335376047e-05,0.002208212593074405,reproduced,0.0008123085051108,0.0029591653646476,reproduced
+Laboratory-block incremental AUROC,-0.0010764217869252,-0.0042023690319251,-0.0031259472449998997,reproduced,-0.0059381839344945,-0.004861762147569299,reproduced
+All adults >= 60 AUROC (case definition),0.777,0.7783691388749631,0.0013691388749630384,reproduced,0.7779379309689438,0.0009379309689437898,reproduced
+Affective dimension incremental AUROC,0.0210521375763615,0.0081062611774084,-0.012945876398953098,approximately reproduced,0.0116144160265899,-0.0094377215497716,approximately reproduced
+Apathy-anergia dimension incremental AUROC,0.0102442640838915,0.0245866131525492,0.014342349068657698,approximately reproduced,0.0231799738179154,0.0129357097340239,approximately reproduced
+Dimension with the larger vascular increment,affective,apathy-anergia,,not reproduced (conclusion reversed),apathy-anergia,,not reproduced (conclusion reversed)

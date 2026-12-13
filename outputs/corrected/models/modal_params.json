@@ -1,0 +1,30 @@
+{
+  "XGBoost": {
+    "learning_rate": 0.03,
+    "max_depth": 2,
+    "min_child_weight": 5
+  },
+  "LightGBM": {
+    "learning_rate": 0.03,
+    "min_child_samples": 50,
+    "num_leaves": 4
+  },
+  "RandomForest": {
+    "max_depth": 8,
+    "max_features": "sqrt",
+    "min_samples_leaf": 10
+  },
+  "ExtraTrees": {
+    "max_depth": 8,
+    "max_features": "sqrt",
+    "min_samples_leaf": 10
+  },
+  "AdaBoost": {
+    "learning_rate": 0.5,
+    "n_estimators": 100
+  },
+  "Bagging": {
+    "max_samples": 0.5,
+    "n_estimators": 300
+  }
+}

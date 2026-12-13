@@ -1,0 +1,5 @@
+model,feature_set,features,internal_2011_2014_AUROC_w,external_2015_2018_AUROC_w,external_AUPRC_w,drop,params
+XGBoost,all 55 features,all,0.76048095920973,0.7583291268490167,0.24550209613982196,0.0021518323607133683,"{""learning_rate"": 0.03, ""max_depth"": 2, ""min_child_weight"": 5}"
+XGBoost,reduced 7 features,trouble_sleep;income_pir;sleep_hours;vb_count;age;education_CollegeGrad;phys_active,0.7837236696147116,0.7449454749390468,0.2504729047013839,0.03877819467566479,"{""learning_rate"": 0.03, ""max_depth"": 2, ""min_child_weight"": 5}"
+LightGBM,all 55 features,all,0.7614593349772145,0.7505231815657121,0.24025884119898694,0.010936153411502447,"{""learning_rate"": 0.03, ""min_child_samples"": 20, ""num_leaves"": 4}"
+LightGBM,reduced 7 features,trouble_sleep;income_pir;sleep_hours;vb_count;age;education_CollegeGrad;phys_active,0.7759309265536122,0.7467233924788965,0.23730621186300974,0.029207534074715658,"{""learning_rate"": 0.03, ""min_child_samples"": 20, ""num_leaves"": 4}"
