@@ -2,6 +2,12 @@
 ### Proposed extensions to the NHANES vascular-depression pipeline
 ### NHANES 血管性抑郁流程的后续方案
 
+> **Status note (13 Dec 2026).** This document lists **proposed** analyses. None has been carried
+> out except §1. The reconstruction did **not** reproduce §1: the larger vascular increment appeared
+> in apathy/anergia rather than in the affective dimension, and the result depends on how prevalence
+> ties are broken. See REPRODUCIBILITY_REPORT.md §5. 本文件为**拟议**分析；除 §1 外均未实施。§1 的结果在
+> 代码重建中**未能复现**，且对标签构建方式敏感，详见 REPRODUCIBILITY_REPORT.md 第 5 节。
+
 ---
 
 ## Why this document exists / 本文目的
