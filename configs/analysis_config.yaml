@@ -147,3 +147,6 @@ configurations:
     bootstrap: rao_wu                 # Rao-Wu rescaling bootstrap, m_h = n_h - 1
     threshold: youden_on_training     # cut-off chosen on inner out-of-fold training predictions
     fasting_weight_for_fasting_labs: true
+
+# steps that do not apply to this outcome profile (14 = ADA benchmark, diabetes profile only)
+skip_steps: ["14"]

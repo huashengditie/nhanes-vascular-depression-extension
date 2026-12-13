@@ -30,8 +30,11 @@ for name, df in [("excluded_variables.csv", res["missingness_report"]), ("vif_lo
 print(res["missingness_report"].to_string(index=False))
 print(res["vif_log"].to_string(index=False))
 print(f"{len(res['features'])} features")
+from nhanes_vadep.outcomes import label_leak_check
+label_leak_check(res["features"], cfg)
+print("label-leak check passed: no outcome-defining variable among the features")
 
-ref_path = ROOT / cfg["paths"]["reference_analytic"]
+ref_path = ROOT / (cfg["paths"].get("reference_analytic") or "__none__")
 if ref_path.exists():
     ref = pd.read_csv(ref_path)
     reff = pd.read_csv(ROOT / "data" / "features.csv").feature.tolist()

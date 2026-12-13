@@ -29,8 +29,8 @@ KEEP = {
     "DPQ": PHQ9_ITEMS,
     "BPQ": ["BPQ020", "BPQ040A", "BPQ050A", "BPQ080", "BPQ090D", "BPQ100D"],
     "BPX": ["BPXSY1", "BPXSY2", "BPXSY3", "BPXSY4", "BPXDI1", "BPXDI2", "BPXDI3", "BPXDI4"],
-    "DIQ": ["DIQ010", "DIQ050"],
-    "MCQ": ["MCQ160B", "MCQ160C", "MCQ160D", "MCQ160E", "MCQ160F", "MCQ220"],
+    "DIQ": ["DIQ010", "DIQ050", "DIQ070"],
+    "MCQ": ["MCQ160B", "MCQ160C", "MCQ160D", "MCQ160E", "MCQ160F", "MCQ220", "MCQ300C"],
     "KIQ_U": ["KIQ022"],
     "SMQ": ["SMQ020", "SMQ040"],
     "ALQ": ["ALQ101", "ALQ110", "ALQ111", "ALQ120Q", "ALQ120U", "ALQ121", "ALQ130"],
@@ -151,6 +151,8 @@ def derive(m: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     d["med_bp"] = np.where(m.BPQ020 == 2, 0.0, yes(m.BPQ040A))
     d["dx_dm"] = m.DIQ010.map({1: 1.0, 2: 0.0, 3: 0.0})
     d["med_insulin"] = yes(m.DIQ050)
+    d["med_oral_dm"] = yes(m.DIQ070)            # diabetic pills (positive-control profile only)
+    d["fam_hx_dm"] = yes(m.MCQ300C)             # close relative with diabetes (ADA benchmark only)
     d["dx_hichol"] = yes(m.BPQ080)
     # med_chol = 'ever told to take prescribed medicine for cholesterol' (BPQ090D), not 'taking now'
     # (BPQ100D); verified against the published dataset. BPQ090D is skipped when cholesterol was

@@ -17,15 +17,15 @@ from nhanes_vadep.survey import wauc
 cfg, name, s, out = parse(__doc__)
 tp = pd.read_csv(out / "models" / "temporal_predictions.csv")
 tr, te = tp[tp.split == "train_oof"], tp[tp.split == "test"]
-rows, cal = [], te[["SEQN", "depressed", "wt8yr"]].copy()
+rows, cal = [], te[["SEQN", "label", "wt8yr"]].copy()
 for col in [c for c in tp.columns if "|" in c]:
     model, fs = col.split("|")
     iso = IsotonicRegression(out_of_bounds="clip", y_min=1e-4, y_max=1 - 1e-4)
-    iso.fit(tr[col], tr.depressed, sample_weight=tr.wt8yr)
+    iso.fit(tr[col], tr.label, sample_weight=tr.wt8yr)
     for label, p in [("uncalibrated", te[col].values), ("isotonic-recalibrated", iso.predict(te[col]))]:
-        c = calibration(te.depressed, p, te.wt8yr)
+        c = calibration(te.label, p, te.wt8yr)
         rows.append({"model": model, "feature_set": fs, "calibration": label, **c,
-                     "AUROC_w": wauc(te.depressed, p, te.wt8yr)})
+                     "AUROC_w": wauc(te.label, p, te.wt8yr)})
         cal[f"{col}|{label}"] = p
 t5 = pd.DataFrame(rows)
 t5.round(4).to_csv(out / "tables" / "table5_calibration.csv", index=False)

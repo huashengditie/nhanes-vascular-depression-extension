@@ -9,7 +9,8 @@ import pandas as pd
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # noqa: E401,E702
 from _common import ROOT, parse
 
-from nhanes_vadep.assemble import derive, select_cohort
+from nhanes_vadep.assemble import derive
+from nhanes_vadep.outcomes import select_cohort
 from nhanes_vadep.data import interim
 
 cfg = parse(__doc__, needs_config=False)
@@ -23,7 +24,7 @@ print(flow.to_string(index=False))
 ver = ROOT / cfg["paths"]["output_dir"] / "verification"
 ver.mkdir(parents=True, exist_ok=True)
 flow.to_csv(ver / "cohort_flow.csv", index=False)   # small copy kept under version control
-ref_path = ROOT / cfg["paths"]["reference_analytic"]
+ref_path = ROOT / (cfg["paths"].get("reference_analytic") or "__none__")
 if ref_path.exists():
     ref = pd.read_csv(ref_path)
     j = coh.merge(ref, on="SEQN", how="outer", suffixes=("", "_ref"), indicator=True)

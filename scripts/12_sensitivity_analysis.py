@@ -29,8 +29,9 @@ an = load_analytic(cfg, imputed=not impute)
 coh = load_cohort(cfg)[["SEQN", "hscrp", "cerad_total", "cerad_recall", "animal_fluency", "dsst",
                         "chol_ldl", "triglycerides"]]
 an = an.merge(coh, on="SEQN", how="left")
-st = an[an.vascular_stratum == 1].reset_index(drop=True)
-oof = lambda df, cols, wts=None: cv_oof("XGBoost", params, df[cols], df.depressed.astype(int).values, k, seed, impute, wts)
+LAB, POP = cfg["outcome"]["label_column"], cfg["outcome"]["population_column"]
+st = an[an[POP] == 1].reset_index(drop=True)
+oof = lambda df, cols, wts=None, lab=LAB: cv_oof("XGBoost", params, df[cols], df[lab].astype(int).values, k, seed, impute, wts)
 
 # (a) restricted blocks --------------------------------------------------------------------
 restricted = {
@@ -49,7 +50,7 @@ restricted["fasting lipids (WTSAF>0 subsample, MEC weight)"] = (
 rows = []
 for lab, (extra, mask, wcol) in restricted.items():
     sub = st[mask].reset_index(drop=True)
-    y, w = sub.depressed.astype(int).values, sub[wcol].values
+    y, w = sub[LAB].astype(int).values, sub[wcol].values
     p0, p1 = oof(sub, feats), oof(sub, feats + extra)
     inc, lo, hi, pv, _ = increment_ci(cfg, s, sub, y, w, p0, p1)
     rows.append({"restricted_block": lab, "n": len(sub), "cases": int(y.sum()), "weight": wcol,
@@ -59,27 +60,31 @@ t8 = pd.DataFrame(rows); t8.to_csv(out / "tables" / "table8_restricted_blocks.cs
 print(t8.round(4).to_string(index=False))
 
 # (b) case definition -----------------------------------------------------------------------
+DEFAULT_CASE_DEFS = [{"name": "vascular stratum (vb>=2)", "population": "vascular_stratum", "label": "depressed"},
+                     {"name": "all adults >=60", "population": "all", "label": "depressed"}]
+case_defs = cfg.get("sensitivity", {}).get("case_definitions", DEFAULT_CASE_DEFS)
 rows, ranks = [], {}
-for lab, df in [("vascular stratum (vb>=2)", st), ("all adults >=60", an)]:
-    y, w = df.depressed.astype(int).values, df.wt8yr.values
-    p = oof(df, feats)
+for cd in case_defs:
+    lab, df = cd["name"], (an if cd["population"] == "all" else an[an[cd["population"]] == 1].reset_index(drop=True))
+    y, w = df[cd["label"]].astype(int).values, df.wt8yr.values
+    p = oof(df, feats, lab=cd["label"])
     rows.append({"definition": lab, "n": len(df), "cases": int(y.sum()),
                  "weighted_prevalence": float(np.average(y, weights=w)), "AUROC_w": wauc(y, p, w),
                  "AUPRC_w": wauprc(y, p, w)})
     ranks[lab] = shap_importance(params, df[feats], y, seed, impute).rank(ascending=False, method="first")
 t9 = pd.DataFrame(rows); t9.to_csv(out / "tables" / "table9_case_definition.csv", index=False)
-rk = pd.DataFrame(ranks).sort_values("vascular stratum (vb>=2)")
+rk = pd.DataFrame(ranks).sort_values(case_defs[0]["name"])
 rho = spearmanr(rk.iloc[:, 0], rk.iloc[:, 1]).statistic
-rk.columns = ["vascular_stratum_rank", "all_elderly_rank"]
+rk.columns = cfg.get("sensitivity", {}).get("rank_columns", ["vascular_stratum_rank", "all_elderly_rank"])
 rk.astype(int).to_csv(out / "tables" / "table9b_shap_rank_comparison.csv", index_label="feature")
 print(t9.round(4).to_string(index=False)); print(f"SHAP rank Spearman rho (all {len(feats)} features) = {rho:.3f}")
 
 # (c) sleep exclusion -----------------------------------------------------------------------
-y, w = st.depressed.astype(int).values, st.wt8yr.values
+y, w = st[LAB].astype(int).values, st.wt8yr.values
 sleep = cfg["feature_blocks"]["sleep"]
 nosleep = [f for f in feats if f not in sleep]
 p_all, p_ns = oof(st, feats), oof(st, nosleep)
-blocks = {b: [f for f in cfg["feature_blocks"][b] if f not in sleep] for b in ["demographic", "lifestyle", "vascular", "laboratory"]}
+blocks = {b: [f for f in cfg["feature_blocks"][b] if f not in sleep and f in feats] for b in ["demographic", "lifestyle", "vascular", "laboratory"]}
 base = blocks["demographic"] + blocks["lifestyle"]
 p_base, p_vasc = oof(st, base), oof(st, base + blocks["vascular"])
 rows = [{"variant": "all features", "n_features": len(feats), "AUROC_w": wauc(y, p_all, w)},

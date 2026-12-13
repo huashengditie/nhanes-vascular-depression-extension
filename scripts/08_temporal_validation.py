@@ -31,7 +31,7 @@ Xte, yte, wte = X[test].reset_index(drop=True), y[test], w[test]
 print(f"[{name}] train 2011-2014 n={train.sum()} cases={ytr.sum()} | test 2015-2018 n={test.sum()} cases={yte.sum()}")
 
 rows, preds = [], {"split": np.where(train, "train_oof", "test"), "SEQN": meta.SEQN.values,
-                   "depressed": y, "wt8yr": w, "SDMVSTRA": meta.SDMVSTRA.values, "SDMVPSU": meta.SDMVPSU.values}
+                   "label": y, "wt8yr": w, "SDMVSTRA": meta.SDMVSTRA.values, "SDMVPSU": meta.SDMVPSU.values}
 red_global = json.loads((out / "models" / "reduced_features.json").read_text())["features"]
 for model in [cfg["reference_model"], cfg["secondary_model"]]:
     if s["temporal_uses_full_data_decisions"]:

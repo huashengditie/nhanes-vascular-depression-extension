@@ -20,7 +20,7 @@ from nhanes_vadep.survey import (bootstrap_stat, delong_test, paired_boot_p, per
 cfg, name, s, out = parse(__doc__)
 oof = pd.read_csv(out / "models" / "oof_nested.csv")
 models = [m for m in MODEL_NAMES if m in oof]
-y, w = oof.depressed.values, oof.wt8yr.values
+y, w = oof.label.values, oof.wt8yr.values
 mult = replicate_multipliers(oof.SDMVSTRA, oof.SDMVPSU, s["bootstrap"], cfg["bootstrap"]["n_boot"], cfg["seed"])
 reps = bootstrap_stat(wauc, y, {m: oof[m].values for m in models}, w, mult)
 reps.to_csv(out / "models" / "bootstrap_auroc_nested.csv", index=False)

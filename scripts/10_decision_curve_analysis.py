@@ -23,7 +23,7 @@ thr = np.arange(g["start"], g["stop"] + 1e-9, g["step"])
 cols = [c for c in tp.columns if "|" in c]
 long = []
 for col in cols:
-    nb = net_benefit(te.depressed, te[col], te.wt8yr, thr)
+    nb = net_benefit(te.label, te[col], te.wt8yr, thr)
     nb.insert(0, "model_feature_set", col)
     long.append(nb)
 long = pd.concat(long)
@@ -44,7 +44,7 @@ fig, ax = plt.subplots(1, 2, figsize=(11, 4.8))
 xgb_cols = [c for c in cols if c.startswith(cfg["reference_model"] + "|")]
 colors = ["#4C72B0", "#DD8452"]
 for c, col in zip(colors, xgb_cols):
-    cc = calibration_curve_w(te.depressed.values, te[col].values, te.wt8yr.values)
+    cc = calibration_curve_w(te.label.values, te[col].values, te.wt8yr.values)
     ax[0].plot(cc.pred, cc.obs, marker="o", color=c, label=col.split("|")[1])
     nb = long[long.model_feature_set == col]
     ax[1].plot(nb.threshold, nb.model, color=c, label=col.split("|")[1])

@@ -35,5 +35,8 @@ def load_features(cfg) -> list[str]:
     return pd.read_csv(_need(interim(cfg) / "features.csv", "scripts/04_preprocess.py")).feature.tolist()
 
 
-def stratum(df: pd.DataFrame) -> pd.DataFrame:
-    return df[df.vascular_stratum == 1].reset_index(drop=True)
+def stratum(df: pd.DataFrame, cfg: dict | None = None) -> pd.DataFrame:
+    """The modelling population: the vascular stratum for the depression profile, or the
+    profile's own population column (config `outcome.population_column`)."""
+    col = cfg["outcome"]["population_column"] if cfg else "vascular_stratum"
+    return df[df[col] == 1].reset_index(drop=True)

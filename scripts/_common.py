@@ -29,9 +29,12 @@ def stratum_xy(cfg, s, features=None, extra_cols=()):
     (replication) or un-imputed for within-fold imputation (corrected)."""
     from nhanes_vadep.data import load_analytic, load_features, stratum
     feats = features or load_features(cfg)
-    df = stratum(load_analytic(cfg, imputed=not s["impute_within_folds"]))
-    keep = ["SEQN", "cycle", "sfx", "wt8yr", "SDMVSTRA", "SDMVPSU", "depressed", *extra_cols]
-    return df[feats].copy(), df.depressed.astype(int).values, df[keep].copy()
+    df = stratum(load_analytic(cfg, imputed=not s["impute_within_folds"]), cfg)
+    lab = cfg["outcome"]["label_column"]
+    keep = ["SEQN", "cycle", "sfx", "wt8yr", "SDMVSTRA", "SDMVPSU", *extra_cols]
+    meta = df[keep].copy()
+    meta["label"] = df[lab].astype(int).values   # generic outcome column used by steps 05-10
+    return df[feats].copy(), meta["label"].values, meta
 
 
 def modal(out, model="XGBoost", cfg=None):

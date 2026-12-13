@@ -10,11 +10,41 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = REPO_ROOT / "configs" / "analysis_config.yaml"
 
 
+def _merge(base: dict, over: dict) -> dict:
+    """Recursive dict merge: `over` wins; lists and scalars are replaced, not merged."""
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return out
+
+
 def load_config(path: str | Path | None = None) -> dict[str, Any]:
-    with open(path or DEFAULT_CONFIG, encoding="utf-8") as fh:
+    """Load a YAML config. A file with `extends: <other.yaml>` is merged on top of that file
+    (used by outcome profiles such as configs/positive_control_diabetes.yaml)."""
+    p = Path(path or DEFAULT_CONFIG)
+    if not p.is_absolute():
+        p = (Path.cwd() / p) if (Path.cwd() / p).exists() else REPO_ROOT / p
+    with open(p, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
+    if "extends" in cfg:
+        base = load_config(p.parent / cfg.pop("extends"))
+        base.pop("_root", None)
+        cfg = _merge(base, cfg)
+    cfg.setdefault("outcome", {})
+    cfg["outcome"].setdefault("profile", "depression")
+    cfg["outcome"].setdefault("label_column", "depressed")
+    cfg["outcome"].setdefault("population_column", "vascular_stratum")
     cfg["_root"] = REPO_ROOT
+    cfg["_file"] = str(p)
     return cfg
+
+
+def label_col(cfg: dict) -> str:
+    return cfg["outcome"]["label_column"]
+
+
+def pop_col(cfg: dict) -> str:
+    return cfg["outcome"]["population_column"]
 
 
 def path(cfg: dict, key: str) -> Path:

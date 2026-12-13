@@ -89,7 +89,9 @@ def vif(X: pd.DataFrame) -> pd.Series:
             v = np.diag(inv)
         except np.linalg.LinAlgError:
             v = np.full(R.shape[0], np.inf)
-    v = np.where((v < 0) | ~np.isfinite(v) | (v > 1e12), np.inf, v)
+    # VIF > 1e4 only arises from exact linear dependence (e.g. sbp = dbp + pulse_pressure) up to
+    # floating-point error; treat it as infinite so the documented tie-break decides which goes
+    v = np.where((v < 0) | ~np.isfinite(v) | (v > 1e4), np.inf, v)
     return pd.Series(v, index=Xc.columns)
 
 
@@ -119,14 +121,18 @@ def build_analytic(coh: pd.DataFrame, cfg: dict) -> dict:
     analytic frame (original behaviour), the un-imputed encoded frame (for within-fold imputation),
     the final feature list and the audit tables."""
     p = cfg["preprocessing"]
-    kept, miss_report = missingness_filter(coh, NUMERIC_CANDIDATES, p["missingness_threshold"])
+    # outcome-defining variables are never candidate predictors (label leakage; PROBAST+AI domain 3)
+    candidates = [c for c in NUMERIC_CANDIDATES if c not in p.get("exclude_features", [])]
+    kept, miss_report = missingness_filter(coh, candidates, p["missingness_threshold"])
     for c in p.get("force_exclude", []):
         if c in kept:
             kept.remove(c)
             miss_report = pd.concat([miss_report, pd.DataFrame([{
                 "variable": c, "missing_fraction": round(float(coh[c].isna().mean()), 3),
                 "reason": "force_exclude (documented as excluded; see config)"}])], ignore_index=True)
-    raw = coh[DESIGN + kept + CATEGORICAL].copy()
+    design = DESIGN + [c for c in (cfg["outcome"]["label_column"], cfg["outcome"]["population_column"],
+                                   *cfg["outcome"].get("extra_columns", [])) if c not in DESIGN]
+    raw = coh[design + kept + CATEGORICAL].copy()
     imputed = impute_global(raw, kept, CATEGORICAL)
     enc_imp = encode(imputed, CATEGORICAL)
     # the un-imputed version keeps NaN in categorical dummies as NaN rows
@@ -135,7 +141,7 @@ def build_analytic(coh: pd.DataFrame, cfg: dict) -> dict:
     for c in CATEGORICAL:
         dcols = [k for k in enc_raw.columns if k.startswith(c + "_")]
         enc_raw.loc[cat_na[c], dcols] = np.nan
-    candidate = [c for c in enc_imp.columns if c not in DESIGN]
+    candidate = [c for c in enc_imp.columns if c not in design]
     # VIF on the full imputed cohort (n = 6,674). Verified: this removes exactly sbp, sii and
     # dx_htn as documented; computed on the vascular stratum it would keep dx_htn (VIF 6.8).
     features, vif_log = vif_screen(enc_imp[candidate], p["vif_threshold"],

@@ -13,3 +13,5 @@ __pycache__/
 *.egg-info/
 GITHUB_UPLOAD_PROMPT.md
 .DS_Store
+outputs/*/interim/
+outputs/*/*/models/*.csv

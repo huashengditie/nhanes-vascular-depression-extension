@@ -30,6 +30,8 @@ params = modal(out, "XGBoost", cfg)
 k, seed, impute = cfg["cv"]["fixed_eval_folds"], cfg["seed"], s["impute_within_folds"]
 an = load_analytic(cfg, imputed=not impute)
 items = load_cohort(cfg)[["SEQN"] + [f"DPQ0{i}0" for i in range(1, 10)]]
+if cfg["outcome"]["profile"] != "depression":
+    print("step 13 applies to the PHQ-9 depression profile only; skipped"); sys.exit(0)
 st = an[an.vascular_stratum == 1].merge(items, on="SEQN", how="left").reset_index(drop=True)
 w = st.wt8yr.values
 n_cases = int(st.depressed.sum())

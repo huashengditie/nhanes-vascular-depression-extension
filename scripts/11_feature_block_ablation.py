@@ -18,8 +18,8 @@ X, y, meta = stratum_xy(cfg, s)
 w = meta.wt8yr.values
 params = modal(out, "XGBoost", cfg)
 k, seed, impute = cfg["cv"]["fixed_eval_folds"], cfg["seed"], s["impute_within_folds"]
-blocks = {b: cfg["feature_blocks"][b] for b in ["demographic", "lifestyle", "vascular", "laboratory"]}
-assert sum(len(v) for v in blocks.values()) == X.shape[1], "blocks must partition the features"
+blocks = {b: [f for f in cfg["feature_blocks"][b] if f in X.columns] for b in ["demographic", "lifestyle", "vascular", "laboratory"]}
+assert sorted(f for v in blocks.values() for f in v) == sorted(X.columns), "blocks must partition the features"
 oof = lambda cols: cv_oof("XGBoost", params, X[cols], y, k, seed, impute)
 
 rows, cum, prev = [], [], None
