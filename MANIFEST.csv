@@ -1,21 +1,25 @@
 file,bytes,description
-.gitignore,240,Git ignore rules
+.gitignore,284,Git ignore rules
 CITATION.cff,4529,Citation metadata
 LICENSE,19435,CC BY 4.0 for analysis outputs
-MANIFEST.csv,2145,This file list
+MANIFEST.csv,10916,This file list
 NEXT_STEPS_PROPOSAL_bilingual.md,15921,"Proposed (not completed) analyses, with status note"
-README.md,14894,Repository front page
+README.md,17335,Repository front page
 REPORT.md,10357,Original report (10 Dec 2026) with status note
 REPRODUCIBILITY_REPORT.md,19935,"Code recovery, reproduction and methodological audit (13 Dec 2026)"
 WALKTHROUGH_bilingual.md,15138,"Original ten-stage walkthrough, English + 中文"
 compare_results.py,9740,Builds the reported-vs-reproduced comparison
-configs/analysis_config.yaml,8192,Analysis configuration; settings tagged [documented]/[reconstructed]
-data/download_log.csv,2289,ORIGINAL published data (unchanged): Provenance of every NHANES component pulled
-data/excluded_variables.csv,248,ORIGINAL published data (unchanged): Variables dropped for >20% missingness
-data/features.csv,691,ORIGINAL published data (unchanged): The 55 modelling features
-data/nhanes_vadep_analytic.csv,2426652,"ORIGINAL published data (unchanged): Analytic dataset: 6,674 rows, 55 features, PHQ-9, outcome, survey design variables"
-figures/fig1_shap_reduction.png,155980,ORIGINAL published figure (unchanged): SHAP ranking and sequential forward selection
-figures/fig2_calibration_dca.png,168285,"ORIGINAL published figure (unchanged): Calibration and decision curve, held-out 2015-2018 cycles"
+configs/analysis_config.yaml,8306,Analysis configuration; settings tagged [documented]/[reconstructed]
+configs/positive_control_diabetes.yaml,2043,Analysis configuration; settings tagged [documented]/[reconstructed]
+data/download_log.csv,2289,ORIGINAL published data (unchanged): ORIGINAL published data (unchanged): Provenance of every NHANES component pulled
+data/excluded_variables.csv,248,ORIGINAL published data (unchanged): ORIGINAL published data (unchanged): Variables dropped for >20% missingness
+data/features.csv,691,ORIGINAL published data (unchanged): ORIGINAL published data (unchanged): The 55 modelling features
+data/nhanes_vadep_analytic.csv,2426652,"ORIGINAL published data (unchanged): ORIGINAL published data (unchanged): Analytic dataset: 6,674 rows, 55 features, PHQ-9, outcome, survey design variables"
+docs/POSITIVE_CONTROL_REPORT.md,8681,
+docs/domain_transfer_review.md,8448,
+docs/positive_control_protocol.md,4437,
+figures/fig1_shap_reduction.png,155980,ORIGINAL published figure (unchanged): ORIGINAL published figure (unchanged): SHAP ranking and sequential forward selection
+figures/fig2_calibration_dca.png,168285,"ORIGINAL published figure (unchanged): ORIGINAL published figure (unchanged): Calibration and decision curve, held-out 2015-2018 cycles"
 notebooks/complete_analysis.ipynb,840410,Guided tour of all outputs (executed)
 outputs/comparison/reproducibility_comparison.csv,3433,Reported vs reproduced comparison (compare_results.py)
 outputs/comparison/reproducibility_comparison.md,2794,Reported vs reproduced comparison (compare_results.py)
@@ -23,6 +27,7 @@ outputs/corrected/figures/fig1_shap_reduction.png,127047,"Reproduced output, cor
 outputs/corrected/figures/fig2_calibration_dca.png,148374,"Reproduced output, corrected configuration"
 outputs/corrected/models/modal_params.json,529,"Reproduced output, corrected configuration"
 outputs/corrected/models/reduced_features.json,678,"Reproduced output, corrected configuration"
+outputs/corrected/tables/plasmode_detection.csv,360,"Reproduced output, corrected configuration"
 outputs/corrected/tables/sfs_curve.csv,4541,"Reproduced output, corrected configuration"
 outputs/corrected/tables/sfs_nested_evaluation.csv,381,"Reproduced output, corrected configuration"
 outputs/corrected/tables/shap_importance.csv,1229,"Reproduced output, corrected configuration"
@@ -42,6 +47,55 @@ outputs/corrected/tables/table9_case_definition.csv,231,"Reproduced output, corr
 outputs/corrected/tables/table9b_shap_rank_comparison.csv,986,"Reproduced output, corrected configuration"
 outputs/corrected/tables/table9c_sleep_exclusion.csv,409,"Reproduced output, corrected configuration"
 outputs/corrected/tables/table9d_weighted_training.csv,300,"Reproduced output, corrected configuration"
+outputs/positive_control/corrected/figures/fig1_shap_reduction.png,127681,
+outputs/positive_control/corrected/figures/fig2_calibration_dca.png,122164,
+outputs/positive_control/corrected/models/modal_params.json,529,
+outputs/positive_control/corrected/models/reduced_features.json,804,
+outputs/positive_control/corrected/tables/sfs_curve.csv,4217,
+outputs/positive_control/corrected/tables/sfs_nested_evaluation.csv,536,
+outputs/positive_control/corrected/tables/shap_importance.csv,1140,
+outputs/positive_control/corrected/tables/table11_ada_benchmark.csv,415,
+outputs/positive_control/corrected/tables/table2_model_performance.csv,648,
+outputs/positive_control/corrected/tables/table3_delong.csv,752,
+outputs/positive_control/corrected/tables/table4_temporal_validation.csv,986,
+outputs/positive_control/corrected/tables/table5_calibration.csv,635,
+outputs/positive_control/corrected/tables/table6_decision_curve.csv,2587,
+outputs/positive_control/corrected/tables/table6b_decision_curve_all_models.csv,15320,
+outputs/positive_control/corrected/tables/table7_ablation.csv,686,
+outputs/positive_control/corrected/tables/table7b_leave_one_block_out.csv,451,
+outputs/positive_control/corrected/tables/table8_restricted_blocks.csv,686,
+outputs/positive_control/corrected/tables/table9_case_definition.csv,258,
+outputs/positive_control/corrected/tables/table9b_shap_rank_comparison.csv,935,
+outputs/positive_control/corrected/tables/table9c_sleep_exclusion.csv,408,
+outputs/positive_control/corrected/tables/table9d_weighted_training.csv,301,
+outputs/positive_control/criteria.csv,932,
+outputs/positive_control/depression_vs_diabetes.csv,1612,
+outputs/positive_control/replication/figures/fig1_shap_reduction.png,128320,
+outputs/positive_control/replication/figures/fig2_calibration_dca.png,122655,
+outputs/positive_control/replication/models/modal_params.json,532,
+outputs/positive_control/replication/models/reduced_features.json,310,
+outputs/positive_control/replication/tables/sfs_curve.csv,4212,
+outputs/positive_control/replication/tables/shap_importance.csv,1140,
+outputs/positive_control/replication/tables/table11_ada_benchmark.csv,416,
+outputs/positive_control/replication/tables/table2_model_performance.csv,647,
+outputs/positive_control/replication/tables/table3_delong.csv,752,
+outputs/positive_control/replication/tables/table4_temporal_validation.csv,1000,
+outputs/positive_control/replication/tables/table5_calibration.csv,640,
+outputs/positive_control/replication/tables/table6_decision_curve.csv,2586,
+outputs/positive_control/replication/tables/table6b_decision_curve_all_models.csv,15337,
+outputs/positive_control/replication/tables/table7_ablation.csv,699,
+outputs/positive_control/replication/tables/table7b_leave_one_block_out.csv,465,
+outputs/positive_control/replication/tables/table8_restricted_blocks.csv,683,
+outputs/positive_control/replication/tables/table9_case_definition.csv,257,
+outputs/positive_control/replication/tables/table9b_shap_rank_comparison.csv,935,
+outputs/positive_control/replication/tables/table9c_sleep_exclusion.csv,412,
+outputs/positive_control/replication/tables/table9d_weighted_training.csv,296,
+outputs/positive_control/verification/cohort_flow.csv,229,
+outputs/positive_control/verification/excluded_variables.csv,306,
+outputs/positive_control/verification/features.csv,603,
+outputs/positive_control/verification/shift_membership_auroc.csv,256,
+outputs/positive_control/verification/shift_report.csv,7473,
+outputs/positive_control/verification/vif_log.csv,91,
 outputs/replication/figures/fig1_shap_reduction.png,127036,"Reproduced output, replication configuration"
 outputs/replication/figures/fig2_calibration_dca.png,149917,"Reproduced output, replication configuration"
 outputs/replication/models/modal_params.json,529,"Reproduced output, replication configuration"
@@ -68,49 +122,57 @@ outputs/verification/analytic_dataset_check.csv,128,Reconstructed vs published d
 outputs/verification/cohort_flow.csv,182,Reconstructed vs published dataset checks and data-stage summaries
 outputs/verification/excluded_variables.csv,347,Reconstructed vs published dataset checks and data-stage summaries
 outputs/verification/features.csv,635,Reconstructed vs published dataset checks and data-stage summaries
+outputs/verification/shift_membership_auroc.csv,147,Reconstructed vs published dataset checks and data-stage summaries
+outputs/verification/shift_report.csv,3242,Reconstructed vs published dataset checks and data-stage summaries
 outputs/verification/variable_agreement.csv,864,Reconstructed vs published dataset checks and data-stage summaries
 outputs/verification/vif_log.csv,90,Reconstructed vs published dataset checks and data-stage summaries
+positive_control_summary.py,5112,
 pyproject.toml,790,Package metadata
 requirements.txt,436,Pinned package versions
-run_pipeline.py,2165,Runs the complete pipeline
+run_pipeline.py,2729,Runs the complete pipeline
 scripts/01_download_nhanes.py,798,Pipeline step (reconstructed code)
 scripts/02_merge_components.py,755,Pipeline step (reconstructed code)
-scripts/03_construct_phenotype.py,2277,Pipeline step (reconstructed code)
-scripts/04_preprocess.py,2857,Pipeline step (reconstructed code)
+scripts/03_construct_phenotype.py,2330,Pipeline step (reconstructed code)
+scripts/03b_shift_report.py,4416,
+scripts/04_preprocess.py,3049,Pipeline step (reconstructed code)
 scripts/05_nested_cross_validation.py,1926,Pipeline step (reconstructed code)
-scripts/06_model_comparison.py,2821,Pipeline step (reconstructed code)
+scripts/06_model_comparison.py,2817,Pipeline step (reconstructed code)
 scripts/07_shap_feature_selection.py,4698,Pipeline step (reconstructed code)
-scripts/08_temporal_validation.py,3714,Pipeline step (reconstructed code)
-scripts/09_calibration.py,1754,Pipeline step (reconstructed code)
-scripts/10_decision_curve_analysis.py,3436,Pipeline step (reconstructed code)
-scripts/11_feature_block_ablation.py,2617,Pipeline step (reconstructed code)
-scripts/12_sensitivity_analysis.py,6575,Pipeline step (reconstructed code)
-scripts/13_symptom_dimension_analysis.py,5378,Pipeline step (reconstructed code)
-scripts/_common.py,2599,Shared helpers for pipeline steps (reconstructed code)
+scripts/08_temporal_validation.py,3710,Pipeline step (reconstructed code)
+scripts/09_calibration.py,1738,Pipeline step (reconstructed code)
+scripts/10_decision_curve_analysis.py,3428,Pipeline step (reconstructed code)
+scripts/11_feature_block_ablation.py,2664,Pipeline step (reconstructed code)
+scripts/12_sensitivity_analysis.py,7066,Pipeline step (reconstructed code)
+scripts/13_symptom_dimension_analysis.py,5512,Pipeline step (reconstructed code)
+scripts/14_ada_benchmark.py,2521,Pipeline step (reconstructed code)
+scripts/15_plasmode_power.py,4161,Pipeline step (reconstructed code)
+scripts/_common.py,2731,Shared helpers for pipeline steps (reconstructed code)
 src/nhanes_vadep/__init__.py,365,Library module (reconstructed code)
-src/nhanes_vadep/assemble.py,10547,Library module (reconstructed code)
-src/nhanes_vadep/config.py,1221,Library module (reconstructed code)
-src/nhanes_vadep/data.py,1246,Library module (reconstructed code)
+src/nhanes_vadep/assemble.py,10765,Library module (reconstructed code)
+src/nhanes_vadep/config.py,2367,Library module (reconstructed code)
+src/nhanes_vadep/data.py,1502,Library module (reconstructed code)
 src/nhanes_vadep/download.py,3006,Library module (reconstructed code)
 src/nhanes_vadep/evaluation.py,2836,Library module (reconstructed code)
 src/nhanes_vadep/modeling.py,6884,Library module (reconstructed code)
+src/nhanes_vadep/outcomes.py,4515,Library module (reconstructed code)
 src/nhanes_vadep/phenotype.py,3273,Library module (reconstructed code)
-src/nhanes_vadep/preprocess.py,6691,Library module (reconstructed code)
+src/nhanes_vadep/preprocess.py,7268,Library module (reconstructed code)
 src/nhanes_vadep/selection.py,2294,Library module (reconstructed code)
 src/nhanes_vadep/survey.py,4530,Library module (reconstructed code)
-tables/sfs_curve.csv,4533,ORIGINAL published result (unchanged): Weighted AUROC against number of features retained
-tables/shap_importance.csv,1681,ORIGINAL published result (unchanged): Mean |SHAP| for all 55 features
-tables/table10_symptom_dimension_test.csv,282,ORIGINAL published result (unchanged): Vascular-block increment by PHQ-9 symptom dimension
-tables/table1_cohort_characteristics.csv,996,ORIGINAL published result (unchanged): Survey-weighted cohort characteristics by case status
-tables/table2_model_performance.csv,590,ORIGINAL published result (unchanged): Six-algorithm comparison with design-based 95% CIs
-tables/table3_delong.csv,390,ORIGINAL published result (unchanged): DeLong and design-bootstrap comparisons against the best model
-tables/table4_temporal_validation.csv,298,"ORIGINAL published result (unchanged): Train 2011-2014, test 2015-2018"
-tables/table5_calibration.csv,615,"ORIGINAL published result (unchanged): Calibration slope, intercept, Brier, before and after isotonic"
-tables/table6_decision_curve.csv,3001,ORIGINAL published result (unchanged): Net benefit across threshold probabilities
-tables/table7_ablation.csv,513,ORIGINAL published result (unchanged): Nested feature-block ablation
-tables/table7b_leave_one_block_out.csv,233,ORIGINAL published result (unchanged): Leave-one-block-out losses
-tables/table8_restricted_blocks.csv,225,"ORIGINAL published result (unchanged): hs-CRP, cognition and fasting lipids in their own subsamples"
-tables/table9_case_definition.csv,153,ORIGINAL published result (unchanged): Vascular stratum versus all adults >=60
-tables/table9b_shap_rank_comparison.csv,247,ORIGINAL published result (unchanged): SHAP rank concordance across case definitions
+tables/sfs_curve.csv,4533,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Weighted AUROC against number of features retained
+tables/shap_importance.csv,1681,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Mean |SHAP| for all 55 features
+tables/table10_symptom_dimension_test.csv,282,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Vascular-block increment by PHQ-9 symptom dimension
+tables/table1_cohort_characteristics.csv,996,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Survey-weighted cohort characteristics by case status
+tables/table2_model_performance.csv,590,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Six-algorithm comparison with design-based 95% CIs
+tables/table3_delong.csv,390,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): DeLong and design-bootstrap comparisons against the best model
+tables/table4_temporal_validation.csv,298,"ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Train 2011-2014, test 2015-2018"
+tables/table5_calibration.csv,615,"ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Calibration slope, intercept, Brier, before and after isotonic"
+tables/table6_decision_curve.csv,3001,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Net benefit across threshold probabilities
+tables/table7_ablation.csv,513,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Nested feature-block ablation
+tables/table7b_leave_one_block_out.csv,233,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Leave-one-block-out losses
+tables/table8_restricted_blocks.csv,225,"ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): hs-CRP, cognition and fasting lipids in their own subsamples"
+tables/table9_case_definition.csv,153,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): Vascular stratum versus all adults >=60
+tables/table9b_shap_rank_comparison.csv,247,ORIGINAL published result (unchanged): ORIGINAL published result (unchanged): SHAP rank concordance across case definitions
+tests/test_outcomes.py,2459,Unit tests
 tests/test_phenotype.py,2106,Unit tests
 tests/test_survey_and_preprocess.py,3258,Unit tests

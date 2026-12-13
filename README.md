@@ -64,6 +64,35 @@ Both are leads to replicate, not findings. The symptom-dimension result in
 The reconstruction finds the larger increment in apathy/anergia instead, and either ordering can
 appear depending on how prevalence ties are broken.
 
+## Methodological extension: undiagnosed diabetes as a positive control (Dec 2026)
+
+To find out whether the null vascular result reflects the data or the pipeline, the **same,
+frozen pipeline** was run on an outcome NHANES measures directly: undiagnosed diabetes
+(HbA1c ≥ 6.5%) in adults aged 60 or over without diagnosed diabetes (n = 4,995, 255 cases). An
+effect-recovery (plasmode) simulation was also run on the depression stratum. The protocol and its
+five success criteria were committed before any run (`docs/positive_control_protocol.md`). The
+literature basis is `docs/domain_transfer_review.md`.
+
+**Result: 3 of 5 criteria met.**
+
+- **Discrimination works.** The pipeline recovers known diabetes risk structure: AUROC 0.750,
+  HDL and adiposity at the top of the SHAP ranking. It beats the ADA risk score by 0.106.
+- **The block-increment test misses known signal.** It reports no laboratory increment
+  (+0.004, CI −0.021 to +0.031) even for diabetes.
+- **The full model does not hold up on the later cycles.** With 131 training cases it loses
+  0.064 AUROC.
+- **The simulation shows how much the depression analysis could miss.** It would have detected a
+  vascular effect of OR 1.6 per SD only 62% of the time.
+
+So the depression finding should read "no *detectable* vascular increment", not "no vascular
+signal". See **[docs/POSITIVE_CONTROL_REPORT.md](docs/POSITIVE_CONTROL_REPORT.md)**. To run it:
+
+```bash
+python run_pipeline.py --config-file configs/positive_control_diabetes.yaml   # about 25 min
+python scripts/15_plasmode_power.py --config corrected                        # about 15 min
+python positive_control_summary.py                                            # criteria table
+```
+
 ## Repository architecture
 
 ```
@@ -82,7 +111,11 @@ src/nhanes_vadep/                reconstructed library
   modeling.py                    six ensembles, nested CV, modal hyper-parameters
   selection.py                   SHAP importance, SHAP-ranked forward selection, plateau rule
   evaluation.py                  threshold metrics, calibration, net benefit
-scripts/01 … 13                  one script per pipeline stage (table below)
+scripts/01 … 15                  one script per pipeline stage (table below; 03b, 14, 15 added Dec 2026)
+configs/positive_control_diabetes.yaml  outcome profile for the positive control (inherits all settings)
+src/nhanes_vadep/outcomes.py     outcome profiles, label-leak guard, ADA risk score
+positive_control_summary.py      evaluates the pre-registered criteria C1-C5
+docs/                            literature review, positive-control protocol and report
 run_pipeline.py                  runs everything
 compare_results.py               reported vs reproduced comparison (reads the original tables)
 notebooks/complete_analysis.ipynb guided tour of all outputs
@@ -106,7 +139,7 @@ git clone https://github.com/huashengditie/nhanes-vascular-depression-extension.
 cd nhanes-vascular-depression-extension
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q          # 22 tests
+python -m pytest -q          # 35 tests
 ```
 
 ## Running the complete pipeline
@@ -145,6 +178,9 @@ Each script runs on its own, after the steps it depends on, with `--config repli
 | Block ablation | `11_feature_block_ablation.py` | `tables/table7_*`, `table7b_*` | `tables/table7`, `7b` |
 | Sensitivity | `12_sensitivity_analysis.py` | `tables/table8_*`, `table9_*`, `9b`, `9c` (sleep), `9d` (weighted training) | `tables/table8`, `9`, `9b` |
 | Symptom dimensions | `13_symptom_dimension_analysis.py` | `tables/table10_*`, `10b`, `10c` (label sensitivity) | `tables/table10` |
+| Dataset shift (TRIPOD+AI 20c) | `03b_shift_report.py` | `verification/shift_report.csv`, `shift_membership_auroc.csv` | — |
+| ADA benchmark (diabetes profile) | `14_ada_benchmark.py` | `tables/table11_ada_benchmark.csv` | — |
+| Effect-recovery simulation | `15_plasmode_power.py` | `tables/plasmode_detection.csv` (corrected only) | — |
 
 ## The two analysis configurations
 
