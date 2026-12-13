@@ -1,0 +1,46 @@
+# Positive-control outcome profile: undiagnosed diabetes (HbA1c >= 6.5%) in adults aged >= 60.
+#
+# Inherits every setting of analysis_config.yaml (grids, seeds, CV, bootstrap, preprocessing
+# rules, both configurations). Only what defines the cohort, the label, and the outputs changes:
+# the pipeline is FROZEN, so that a pass or fail speaks to the depression analysis.
+# Protocol and pre-registered success criteria: docs/positive_control_protocol.md
+extends: analysis_config.yaml
+
+outcome:
+  profile: undiagnosed_diabetes
+  label_column: undx_diabetes
+  population_column: in_population
+  extra_columns: [dysglycaemia, vb_count_with_dm, hba1c]   # kept in the analytic files, never predictors
+  hba1c_cutoff: 6.5
+  hba1c_cutoff_secondary: 5.7
+
+paths:
+  interim_dir: outputs/positive_control/interim
+  output_dir: outputs/positive_control
+  reference_analytic: null      # no published dataset to verify against
+  reference_tables: null
+
+cohort:
+  min_age: 60
+  require_complete_phq9: false
+  require_positive_mec_weight: true
+
+preprocessing:
+  # variables that define or encode the label are never candidate predictors (label leakage)
+  exclude_features: [hba1c, glucose, dx_dm, med_insulin]
+  # identical to the depression analysis (documented exclusion of current_drinker)
+  force_exclude: [current_drinker]
+
+feature_blocks:
+  vascular: [hx_stroke, hx_chf, hx_chd, hx_angina, hx_mi, hx_cancer, med_bp, dx_hichol, med_chol,
+             dx_kidney, dbp, pulse_pressure, vb_count]
+  laboratory: [chol_total, chol_hdl, creatinine, egfr, acr, albumin_serum, uric_acid, wbc, neut_pct,
+               lymph_pct, nlr, platelets, rdw, hemoglobin]
+
+sensitivity:
+  case_definitions:
+    - {name: "undiagnosed diabetes (HbA1c >= 6.5%)", population: in_population, label: undx_diabetes}
+    - {name: "dysglycaemia (HbA1c >= 5.7%)", population: in_population, label: dysglycaemia}
+  rank_columns: [undiagnosed_diabetes_rank, dysglycaemia_rank]
+
+skip_steps: ["13", "15"]   # PHQ-9 symptom dimensions do not apply; 15 simulates on the depression stratum
