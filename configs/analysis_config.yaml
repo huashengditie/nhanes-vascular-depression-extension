@@ -1,0 +1,149 @@
+# Analysis configuration for the NHANES 2011-2018 vascular-depression extension.
+#
+# Provenance of every setting is marked:
+#   [documented]    stated in REPORT.md / WALKTHROUGH_bilingual.md / README.md of the original release
+#   [reconstructed] not documented; chosen during the 2026-12 reconstruction and verified, where
+#                   possible, against the published analytic dataset (data/nhanes_vadep_analytic.csv)
+#
+# Two analysis configurations are defined under `configurations:`.
+#   replication : re-implements the original methodology as documented, including its known flaws
+#   corrected   : the methodologically corrected analysis (see REPRODUCIBILITY_REPORT.md, section 4)
+
+seed: 20251210                       # [reconstructed] the original seed was not recorded
+
+paths:
+  raw_dir: data/raw                  # downloaded XPT files (git-ignored)
+  interim_dir: outputs/interim       # merged and derived tables (git-ignored)
+  output_dir: outputs                # reproduced tables / figures, one sub-folder per configuration
+  reference_analytic: data/nhanes_vadep_analytic.csv   # the ORIGINAL published analytic dataset
+  reference_tables: tables           # the ORIGINAL published result tables (kept unchanged)
+
+download:
+  # [documented] URL template from README.md "Data provenance"
+  url_template: "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/{year}/DataFiles/{component}_{suffix}.xpt"
+  cycles:                            # [documented] 2011-2012 (G) ... 2017-2018 (J)
+    G: {year: 2011, label: "2011-2012"}
+    H: {year: 2013, label: "2013-2014"}
+    I: {year: 2015, label: "2015-2016"}
+    J: {year: 2017, label: "2017-2018"}
+  # [documented] component list in README.md and data/download_log.csv. HSCRP is released only
+  # for I and J and CFQ only for G and H; 404s for those are expected and logged.
+  components: [DEMO, DPQ, BPQ, BPX, DIQ, MCQ, KIQ_U, SMQ, ALQ, PAQ, SLQ, BMX, HDL, TCHOL,
+               TRIGLY, GHB, BIOPRO, CBC, HSCRP, ALB_CR, CFQ]
+  # [documented] also attempted in the original download log but not used in the analytic dataset
+  unused_components: [BPXO, CRP, INQ, DBQ]
+  download_unused: false
+  timeout_s: 120
+  retries: 3
+
+cohort:
+  min_age: 60                        # [documented]
+  require_complete_phq9: true        # [documented]
+  require_positive_mec_weight: true  # [documented]
+
+phenotype:
+  phq9_cutoff: 10                    # [documented] PHQ-9 >= 10
+  vascular_stratum_min_components: 2 # [documented] >= 2 of 6 components
+  hypertension_sbp: 140              # [documented]
+  hypertension_dbp: 90               # [documented]
+  diabetes_hba1c: 6.5                # [documented]
+  ckd_egfr: 60                       # [documented] CKD-EPI 2021
+  ckd_acr: 30                        # [documented]
+  # [reconstructed] REPORT.md says only "dyslipidaemia". Told high cholesterol (BPQ080), told to
+  # take cholesterol medication (BPQ090D), total cholesterol >= 240 mg/dL or LDL >= 160 mg/dL
+  # (LDL only in the fasting subsample) reproduces the published vb_count exactly
+  # (see outputs/<config>/verification/variable_agreement.csv).
+  dyslipidaemia_definition: self_report_medication_or_measured
+
+preprocessing:
+  missingness_threshold: 0.20        # [documented] drop features with > 20% missing
+  vif_threshold: 10.0                # [documented]
+  # [reconstructed] sbp = dbp + pulse_pressure exactly, so all three have infinite VIF; the
+  # original dropped sbp. This list only breaks such exact ties; finite VIFs decide everything else.
+  vif_tie_break: [sbp]
+  # [documented] the original excluded current_drinker for '> 20% missingness'. Under the most
+  # plausible reconstruction (frequency item, skip pattern unresolved) it is 16.8% missing and
+  # would be retained, so the exclusion is applied explicitly to reproduce the documented
+  # 55-feature set. See REPRODUCIBILITY_REPORT.md, audit item A9.
+  force_exclude: [current_drinker]
+
+feature_blocks:                      # [documented counts 17/7/15/16; membership reconstructed]
+  demographic: [age, income_pir, sex_Male, race_eth_NHAsian, race_eth_NHBlack, race_eth_NHWhite,
+                race_eth_Other, race_eth_OtherHispanic, "education_<9th", education_CollegeGrad,
+                education_HSgrad, education_SomeCollege, marital_Married, marital_NeverMarried,
+                marital_Partnered, marital_Separated, marital_Widowed]
+  lifestyle: [phys_active, sleep_hours, trouble_sleep, bmi, waist, smoke_status_Former,
+              smoke_status_Never]
+  vascular: [hx_stroke, hx_chf, hx_chd, hx_angina, hx_mi, hx_cancer, med_bp, dx_dm, med_insulin,
+             dx_hichol, med_chol, dx_kidney, dbp, pulse_pressure, vb_count]
+  laboratory: [hba1c, glucose, chol_total, chol_hdl, creatinine, egfr, acr, albumin_serum,
+               uric_acid, wbc, neut_pct, lymph_pct, nlr, platelets, rdw, hemoglobin]
+  sleep: [trouble_sleep, sleep_hours]
+
+symptom_dimensions:                  # [documented] NEXT_STEPS_PROPOSAL_bilingual.md section 1
+  apathy_anergia: [DPQ010, DPQ040, DPQ070, DPQ080]
+  affective: [DPQ020, DPQ060, DPQ090]
+
+cv:
+  outer_folds: 5                     # [documented] nested 5 x 3
+  inner_folds: 3                     # [documented]
+  fixed_eval_folds: 5                # [reconstructed] CV used for SHAP/SFS/ablation/sensitivity AUROCs
+  inner_scoring: roc_auc             # [reconstructed]
+
+bootstrap:
+  n_boot: 1000                       # [reconstructed]
+  ci_level: 0.95
+
+sfs:
+  max_features: 25                   # [documented] sfs_curve.csv covers k = 1..25
+  # [reconstructed] smallest k whose weighted AUROC is within `plateau_tolerance` of the best
+  # point on the curve; reproduces k = 8 on the published curve.
+  plateau_tolerance: 0.01
+
+decision_curve:
+  thresholds: {start: 0.02, stop: 0.50, step: 0.01}   # [documented] table6 grid
+
+# Hyper-parameter grids. [reconstructed] The original grids were not recorded. These are compact
+# grids around library defaults; changing them changes the absolute AUROCs.
+models:
+  XGBoost:
+    fixed: {n_estimators: 300, subsample: 0.8, colsample_bytree: 0.8, eval_metric: logloss}
+    grid: {max_depth: [2, 3, 4], learning_rate: [0.03, 0.1], min_child_weight: [1, 5]}
+  LightGBM:
+    fixed: {n_estimators: 300, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8, verbose: -1}
+    grid: {num_leaves: [4, 8, 16], learning_rate: [0.03, 0.1], min_child_samples: [20, 50]}
+  RandomForest:
+    fixed: {n_estimators: 300}
+    grid: {max_depth: [null, 8], min_samples_leaf: [1, 10], max_features: [sqrt, 0.3]}
+  ExtraTrees:
+    fixed: {n_estimators: 300}
+    grid: {max_depth: [null, 8], min_samples_leaf: [1, 10], max_features: [sqrt, 0.3]}
+  AdaBoost:
+    fixed: {}
+    grid: {n_estimators: [100, 300], learning_rate: [0.1, 0.5, 1.0]}
+  Bagging:
+    fixed: {}
+    grid: {n_estimators: [100, 300], max_samples: [0.5, 1.0]}
+
+reference_model: XGBoost             # [documented] best model, used downstream
+secondary_model: LightGBM            # [documented] reported alongside in tables 4-5
+
+configurations:
+  replication:
+    description: "Original methodology as documented, flaws included"
+    impute_within_folds: false        # original: median/mode on the whole analytic stratum
+    feature_selection_within_folds: false   # original: SHAP ranking on the full stratum
+    temporal_uses_full_data_decisions: true # original: features/hyper-params from all cycles
+    train_with_survey_weights: false  # [documented] weights used for evaluation only
+    bootstrap: naive_psu              # resample n_h PSUs with replacement within strata
+    threshold: youden_on_test         # threshold-dependent metrics at the OOF Youden cut-off
+    fasting_weight_for_fasting_labs: false
+  corrected:
+    description: "Methodologically corrected analysis"
+    impute_within_folds: true
+    feature_selection_within_folds: true
+    temporal_uses_full_data_decisions: false
+    train_with_survey_weights: false  # weighted training is reported as a separate sensitivity
+    bootstrap: rao_wu                 # Rao-Wu rescaling bootstrap, m_h = n_h - 1
+    threshold: youden_on_training     # cut-off chosen on inner out-of-fold training predictions
+    fasting_weight_for_fasting_labs: true
