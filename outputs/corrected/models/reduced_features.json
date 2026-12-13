@@ -1,0 +1,36 @@
+{
+  "k": 8,
+  "features": [
+    "trouble_sleep",
+    "income_pir",
+    "sleep_hours",
+    "vb_count",
+    "age",
+    "education_CollegeGrad",
+    "bmi",
+    "phys_active"
+  ],
+  "auroc_w_reduced_cv": 0.7796493134165239,
+  "auroc_w_full_cv": 0.7812219325188965,
+  "selection": "global (full stratum)",
+  "auroc_w_selection_nested": 0.7690287257977126,
+  "auroc_unw_selection_nested": 0.7445859335469724,
+  "k_per_fold": [
+    5,
+    7,
+    5,
+    6,
+    7
+  ],
+  "selection_frequency": {
+    "trouble_sleep": 5,
+    "income_pir": 5,
+    "sleep_hours": 5,
+    "age": 5,
+    "education_CollegeGrad": 4,
+    "vb_count": 3,
+    "bmi": 1,
+    "sex_Male": 1,
+    "phys_active": 1
+  }
+}

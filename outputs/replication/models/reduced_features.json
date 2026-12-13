@@ -1,0 +1,15 @@
+{
+  "k": 7,
+  "features": [
+    "trouble_sleep",
+    "income_pir",
+    "sleep_hours",
+    "vb_count",
+    "age",
+    "education_CollegeGrad",
+    "phys_active"
+  ],
+  "auroc_w_reduced_cv": 0.7815741860122547,
+  "auroc_w_full_cv": 0.7818643688010753,
+  "selection": "global (full stratum)"
+}
