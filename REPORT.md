@@ -1,5 +1,10 @@
 # Methodological extension of the vascular-depression ML pipeline to NHANES 2011–2018
 
+> **Status note (13 Dec 2026).** This is the original report of 10 December 2026, unchanged. The
+> analysis code was later reconstructed and re-run. See REPRODUCIBILITY_REPORT.md for what
+> reproduced, what did not, and the methodological corrections, including design-based CIs that are
+> about 30% wider and the symptom-dimension result in NEXT_STEPS §1, which did not reproduce.
+
 Zhang et al. (*BMC Medicine* 2025;23:448) trained six tree-ensemble classifiers on 602 hospital
 participants from Wuhan, reduced a LightGBM model to eight features by SHAP ranking, and reported
 AUROC 0.937 internally and 0.896 in an external cohort of 171. This extension asks a question the
