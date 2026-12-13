@@ -1,0 +1,9 @@
+model,feature_set,calibration,slope,intercept,Brier,AUROC_w
+XGBoost,all 51 features,uncalibrated,0.6539,-0.3901,0.0274,0.6951
+XGBoost,all 51 features,isotonic-recalibrated,0.6383,-0.2625,0.0269,0.6989
+XGBoost,reduced 9 features,uncalibrated,0.8059,-0.4958,0.0272,0.7337
+XGBoost,reduced 9 features,isotonic-recalibrated,0.7531,-0.2885,0.0272,0.7201
+LightGBM,all 51 features,uncalibrated,0.6179,-0.3622,0.0276,0.6904
+LightGBM,all 51 features,isotonic-recalibrated,0.5485,-0.2428,0.0271,0.6872
+LightGBM,reduced 9 features,uncalibrated,0.7532,-0.4893,0.0277,0.7301
+LightGBM,reduced 9 features,isotonic-recalibrated,0.8654,-0.2799,0.0268,0.7204

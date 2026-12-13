@@ -1,0 +1,43 @@
+{
+  "k": 9,
+  "features": [
+    "chol_hdl",
+    "race_eth_NHWhite",
+    "bmi",
+    "waist",
+    "albumin_serum",
+    "acr",
+    "rdw",
+    "pulse_pressure",
+    "race_eth_NHAsian"
+  ],
+  "auroc_w_reduced_cv": 0.7557095806536887,
+  "auroc_w_full_cv": 0.7516553096529047,
+  "selection": "global (full stratum)",
+  "auroc_w_selection_nested": 0.7371148989654867,
+  "auroc_unw_selection_nested": 0.7074456027136593,
+  "k_per_fold": [
+    14,
+    10,
+    12,
+    11,
+    3
+  ],
+  "selection_frequency": {
+    "chol_hdl": 5,
+    "race_eth_NHWhite": 5,
+    "bmi": 5,
+    "albumin_serum": 4,
+    "acr": 4,
+    "waist": 4,
+    "rdw": 3,
+    "creatinine": 3,
+    "pulse_pressure": 3,
+    "race_eth_NHAsian": 3,
+    "income_pir": 3,
+    "trouble_sleep": 2,
+    "wbc": 2,
+    "vb_count": 2,
+    "chol_total": 2
+  }
+}

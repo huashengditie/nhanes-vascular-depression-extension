@@ -1,0 +1,2 @@
+comparison,n_A,n_B,membership_AUROC,membership_AUROC_weighted,predictors
+2011-2014 vs 2015-2018,2236,2489,0.6594744963707936,0.6552343911617038,23

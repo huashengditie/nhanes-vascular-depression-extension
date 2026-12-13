@@ -1,0 +1,3 @@
+comparison,n_A,n_B,membership_AUROC,membership_AUROC_weighted,predictors
+2011-2014 vs 2015-2018,2455,2540,0.6494600445820036,0.647170667356207,23
+depression vascular stratum vs undiagnosed_diabetes cohort,4725,4995,0.7901842159619938,0.7864253558019004,23

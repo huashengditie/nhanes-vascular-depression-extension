@@ -1,0 +1,11 @@
+configuration,criterion,definition,result,met
+corrected,C1,XGBoost weighted AUROC (nested CV) >= 0.70,0.750 (0.692-0.812),True
+corrected,C2,bmi or waist in SHAP top 5,"chol_hdl, race_eth_NHWhite, bmi, waist, albumin_serum",True
+corrected,C3,laboratory-block increment CI excludes 0,"+0.0038 (-0.0209, +0.0305)",False
+corrected,C4,temporal drop <= 0.03,"+0.064 (internal 0.757, external 0.694)",False
+corrected,C5,XGBoost - ADA AUROC >= -0.02,"+0.106 (+0.058, +0.168); ADA 0.644",True
+replication,C1,XGBoost weighted AUROC (nested CV) >= 0.70,0.750 (0.703-0.795),True
+replication,C2,bmi or waist in SHAP top 5,"chol_hdl, race_eth_NHWhite, bmi, waist, albumin_serum",True
+replication,C3,laboratory-block increment CI excludes 0,"+0.0049 (-0.0119, +0.0241)",False
+replication,C4,temporal drop <= 0.03,"+0.068 (internal 0.763, external 0.695)",False
+replication,C5,XGBoost - ADA AUROC >= -0.02,"+0.106 (+0.068, +0.146); ADA 0.644",True

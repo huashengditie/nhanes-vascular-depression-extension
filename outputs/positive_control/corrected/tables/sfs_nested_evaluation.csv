@@ -1,0 +1,6 @@
+fold,k,features
+0,14,chol_hdl;race_eth_NHWhite;bmi;albumin_serum;acr;waist;rdw;trouble_sleep;wbc;creatinine;vb_count;pulse_pressure;race_eth_NHAsian;chol_total
+1,10,chol_hdl;race_eth_NHWhite;bmi;waist;albumin_serum;income_pir;acr;vb_count;trouble_sleep;chol_total
+2,12,chol_hdl;waist;race_eth_NHWhite;albumin_serum;bmi;acr;wbc;race_eth_NHAsian;pulse_pressure;income_pir;rdw;creatinine
+3,11,chol_hdl;race_eth_NHWhite;albumin_serum;bmi;waist;acr;creatinine;rdw;pulse_pressure;income_pir;race_eth_NHAsian
+4,3,chol_hdl;bmi;race_eth_NHWhite

@@ -1,0 +1,5 @@
+model,feature_set,features,internal_2011_2014_AUROC_w,external_2015_2018_AUROC_w,external_AUPRC_w,drop,params
+XGBoost,all 51 features,all,0.76276978358807,0.6951165040184976,0.06634602847359675,0.06765327956957246,"{""learning_rate"": 0.03, ""max_depth"": 2, ""min_child_weight"": 5}"
+XGBoost,reduced 9 features,chol_hdl;race_eth_NHWhite;bmi;waist;albumin_serum;acr;rdw;pulse_pressure;race_eth_NHAsian,0.7488464226880349,0.7336708944106948,0.0784834595704776,0.015175528277340145,"{""learning_rate"": 0.03, ""max_depth"": 2, ""min_child_weight"": 5}"
+LightGBM,all 51 features,all,0.76533944156324,0.6904090119724344,0.06786256499643914,0.07493042959080554,"{""learning_rate"": 0.03, ""min_child_samples"": 20, ""num_leaves"": 4}"
+LightGBM,reduced 9 features,chol_hdl;race_eth_NHWhite;bmi;waist;albumin_serum;acr;rdw;pulse_pressure;race_eth_NHAsian,0.7401662136576508,0.7300544924877845,0.07112318809900954,0.01011172116986625,"{""learning_rate"": 0.03, ""min_child_samples"": 20, ""num_leaves"": 4}"

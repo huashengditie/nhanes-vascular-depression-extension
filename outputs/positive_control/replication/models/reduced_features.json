@@ -1,0 +1,17 @@
+{
+  "k": 9,
+  "features": [
+    "chol_hdl",
+    "race_eth_NHWhite",
+    "bmi",
+    "waist",
+    "albumin_serum",
+    "acr",
+    "rdw",
+    "pulse_pressure",
+    "race_eth_NHAsian"
+  ],
+  "auroc_w_reduced_cv": 0.7553343890984389,
+  "auroc_w_full_cv": 0.7506817759421801,
+  "selection": "global (full stratum)"
+}

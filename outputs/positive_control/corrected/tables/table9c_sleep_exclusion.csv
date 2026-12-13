@@ -1,0 +1,5 @@
+variant,n_features,AUROC_w,increment,inc_CI_low,inc_CI_high
+all features,51.0,0.7516553096529047,,,
+sleep variables removed,49.0,0.7476832894784771,,,
+  +vascular over demographic+lifestyle (no sleep),,0.7351671120522781,-0.001996889052856221,-0.030141779809888348,0.026437600949590887
+  +laboratory over the above (no sleep),,0.7476832894784771,0.012516177426198927,-0.01254193988309751,0.03832941832429376

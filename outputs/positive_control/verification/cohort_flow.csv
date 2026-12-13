@@ -1,0 +1,8 @@
+step,n
+NHANES 2011-2018 participants,39156
+aged >= 60,7683
+positive MEC examination weight,7299
+"no diagnosed diabetes (doctor, insulin or pills)",5236
+HbA1c measured,4995
+  of whom HbA1c >= 6.5%,255
+  of whom HbA1c >= 5.7%,2621
