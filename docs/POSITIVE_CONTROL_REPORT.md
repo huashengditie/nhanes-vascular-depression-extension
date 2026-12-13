@@ -148,4 +148,14 @@ plausible because the test so often misses them.
   Without it, this cohort would have dropped `pulse_pressure` instead of `sbp`. The re-run of the
   depression profile after this change reproduced all 44 previously published output tables
   exactly.
+- `scripts/03b_shift_report.py` originally read the depression cohort from the depression run's
+  files. The clean-environment run exposed this dependency, and the step now rebuilds that cohort
+  itself. Its output is unchanged.
 - No other departures.
+
+## Reproducibility
+
+The diabetes profile was re-run from scratch: a fresh virtual environment from
+`requirements.txt`, a fresh CDC download and `run_pipeline.py --config-file
+configs/positive_control_diabetes.yaml`. All 39 output tables were identical to the run reported
+here. All 35 unit tests pass.
