@@ -1,7 +1,15 @@
+# raw NHANES downloads and regenerable intermediates
 *.xpt
+data/raw/
+outputs/interim/
+outputs/*/models/*.csv
+outputs/*.log
 *.parquet
 *.pkl
 __pycache__/
 .ipynb_checkpoints/
+.pytest_cache/
 .venv/
+*.egg-info/
 GITHUB_UPLOAD_PROMPT.md
+.DS_Store
