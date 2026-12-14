@@ -1,4 +1,4 @@
-# NHANES 2011–2018 extension of an explainable vascular-depression ML pipeline
+# NHANES 2011–2018 Extension of an Explainable Vascular-Depression ML Pipeline
 
 A methodological extension and **population-level transportability investigation** of Zhang et al.,
 *BMC Medicine* 2025;23:448: "Identification and validation of an explainable machine learning model
@@ -14,7 +14,7 @@ doi:10.1186/s12916-025-04283-9, published under
 > symptom-dimension contrast, does **not** reproduce. Full details are in
 > **[REPRODUCIBILITY_REPORT.md](REPRODUCIBILITY_REPORT.md)**.
 
-## What this project predicts, and what it does not
+## Scope: What This Project Predicts
 
 This project predicts **significant concurrent depressive symptoms (PHQ-9 ≥ 10) among adults aged
 60 or over with elevated clinical vascular burden** (at least 2 of 6 components). It does **not**
@@ -26,7 +26,7 @@ independent, public data with a survey design, and asks how much of it carries o
 an external validation of the original trained model: that model and its imaging and serum
 predictors were never available here.
 
-## Research motivation
+## Research Motivation
 
 Zhang et al. trained six tree ensembles on 602 hospital participants in Wuhan (39% cases). They
 reduced a LightGBM model to eight SHAP-selected features, mostly neuroimaging and serum biomarkers,
@@ -37,7 +37,7 @@ same pipeline in a nationally representative population that differs in three wa
 2. the imaging and neurotrophic or inflammatory biomarkers are absent;
 3. the sample has a complex survey design.
 
-## Main findings (original release, confirmed by the reconstruction unless stated)
+## Main Findings (Original Release, Confirmed by the Reconstruction Unless Stated)
 
 | | Original (Zhang et al.) | This extension, as published | Reconstruction (replication config) |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Both are leads to replicate, not findings. The symptom-dimension result in
 The reconstruction finds the larger increment in apathy/anergia instead, and either ordering can
 appear depending on how prevalence ties are broken.
 
-## Repository architecture
+## Repository Architecture
 
 ```
 README.md                        this file
@@ -109,7 +109,7 @@ pip install -r requirements.txt
 python -m pytest -q          # 22 tests
 ```
 
-## Running the complete pipeline
+## Running the Complete Pipeline
 
 ```bash
 python run_pipeline.py                      # download -> both configurations -> comparison
@@ -125,7 +125,7 @@ python run_pipeline.py --configs replication    # one configuration only
 python run_pipeline.py --skip-data --from 07     # re-run from step 07 using existing intermediates
 ```
 
-## Reproducing individual experiments
+## Reproducing Individual Experiments
 
 Each script runs on its own, after the steps it depends on, with `--config replication` or
 `--config corrected`.
@@ -146,7 +146,7 @@ Each script runs on its own, after the steps it depends on, with `--config repli
 | Sensitivity | `12_sensitivity_analysis.py` | `tables/table8_*`, `table9_*`, `9b`, `9c` (sleep), `9d` (weighted training) | `tables/table8`, `9`, `9b` |
 | Symptom dimensions | `13_symptom_dimension_analysis.py` | `tables/table10_*`, `10b`, `10c` (label sensitivity) | `tables/table10` |
 
-## The two analysis configurations
+## Analysis Configurations
 
 - **replication** re-implements the original method as documented, including its known flaws:
   - imputation on the whole cohort;
@@ -160,7 +160,7 @@ Each script runs on its own, after the steps it depends on, with `--config repli
 
 The impact of each correction is quantified in REPRODUCIBILITY_REPORT.md, section 4.
 
-## Data provenance
+## Data Provenance
 
 NHANES public-use files, cycles 2011–2012 (G) to 2017–2018 (J), from CDC/NCHS at
 `https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/{year}/DataFiles/{COMPONENT}_{suffix}.xpt`. The
@@ -170,7 +170,7 @@ the MEC weight WTMEC2YR / 4, the fasting weight WTSAF2YR / 4 for fasting-lipid a
 SDMVSTRA and SDMVPSU. NHANES is public-domain and de-identified, so secondary analysis needs no IRB
 approval. Raw XPT files are not committed; `run_pipeline.py` downloads them.
 
-## Known methodological limitations
+## Known Methodological Limitations
 
 - **No neuroimaging.** This is depression within a clinically vascular stratum, not vascular
   depression as originally defined.
@@ -189,14 +189,14 @@ approval. Raw XPT files are not committed; `run_pipeline.py` downloads them.
 - **Inference limits.** DeLong tests ignore the survey design. The design-based bootstrap CIs
   (Rao–Wu, corrected configuration) are the appropriate population-level intervals.
 
-## Computational requirements
+## Computational Requirements
 
 The full pipeline (both configurations, including the download) took about 28 minutes on 2 CPU cores with 8 GB of RAM.
 Nested CV of Random Forest, Extra Trees and Bagging dominates the time. Disk use is about 150 MB,
 including the downloads and the intermediate files. No GPU is needed. Set
 `NHANES_VADEP_JOBS=<n>` to control parallel workers.
 
-## Completed analyses versus proposals
+## Completed Analyses Versus Proposals
 
 Everything in REPORT.md, REPRODUCIBILITY_REPORT.md and `outputs/` has been executed.
 `NEXT_STEPS_PROPOSAL_bilingual.md` describes **proposed** extensions that have not been carried
@@ -236,9 +236,8 @@ Health Statistics, Centers for Disease Control and Prevention. Public domain.
 ## License
 
 Analysis outputs (documents, tables, figures, derived data) are released under CC BY 4.0 (see
-`LICENSE`). The underlying NHANES data are US Government public domain. No licence has yet been
-chosen for the code; the repository owner should add one (for example MIT) before reuse is
-encouraged. None of these licences extends to the Zhang et al. article, which remains under its own
+`LICENSE`). The underlying NHANES data are US Government public domain. A licence for the code
+has not yet been chosen. None of these licences extends to the Zhang et al. article, which remains under its own
 CC BY-NC-ND 4.0 terms and is not reproduced here.
 
 *Research output, not clinical guidance.*
