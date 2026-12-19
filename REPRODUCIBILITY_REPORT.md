@@ -1,4 +1,4 @@
-# Reproducibility report
+# Reproducibility Report
 
 *Code recovery, independent re-execution and methodological audit of the NHANES 2011–2018
 vascular-depression extension. Prepared 13 December 2026.*
@@ -37,22 +37,22 @@ vascular-depression extension. Prepared 13 December 2026.*
   4. The fasting-lipid sensitivity analysis included 112 participants outside the fasting
      subsample. Without them, lipids add +0.021 (95% CI +0.006 to +0.036) rather than "nothing".
 
-## 1. What was searched for, and what was found
+## 1. What Was Searched For, and What Was Found
 
 | Source searched | Result |
 |---|---|
 | GitHub repository `huashengditie/nhanes-vascular-depression-extension` (1 commit, 10 Dec 2026) | Outputs, data, documents. **No code.** README states analyses ran in interactive kernels. |
-| Previous Claude conversations (topic and date search) | Statements of purpose and CVs mention the project; **no conversation contains the analysis code or execution history**. |
+| Earlier project notes and conversation logs (topic and date search) | Statements of purpose and CVs mention the project; **no conversation contains the analysis code or execution history**. |
 | The local `python` folder on the author's Mac (all sub-folders, `*.py`, `*.ipynb`, `*.xpt`) | **Nothing NHANES-related** (only unrelated pandas test files). |
-| Claude Science work folders (cloud and the Mac's VM) | Empty of prior runs. |
-| Standalone Claude Science data folder (`~/.claude-science`) | **Not searched.** The automated permission system blocked access because the folder also holds sign-in tokens and keys. If the original kernel history survives anywhere, it is most likely there. |
+| Cloud and local analysis workspaces | Empty of prior runs. |
+| Local application data folder | **Not searched.** Access was restricted because the folder also holds sign-in tokens and keys. If the original kernel history survives anywhere, it is most likely there. |
 | Downloaded NHANES XPT files, intermediate datasets, saved model configurations | None found. The published `data/download_log.csv` and `data/nhanes_vadep_analytic.csv` are the only intermediate artefacts. |
 
 **Recovered original code: none. Reconstructed code: all of it.** Each module and script carries a
 `[reconstructed]` tag. `configs/analysis_config.yaml` marks each setting `[documented]` (stated in
 the original REPORT, WALKTHROUGH or README) or `[reconstructed]` (chosen now).
 
-## 2. How the reconstruction was checked against the original
+## 2. How the Reconstruction Was Checked Against the Original
 
 The published analytic dataset (imputed and encoded) was the strongest evidence available. Each
 derived variable was rebuilt from the raw XPT files and compared with it on SEQN. Where the
@@ -73,7 +73,7 @@ Result (`outputs/verification/analytic_dataset_check.csv`): **6,674 of 6,674 row
 feature list identical, 0 of 413,788 compared cells differ.** The data stage (scripts 01–04) is
 therefore an exact reproduction. Everything after it depends on undocumented modelling settings.
 
-## 3. Reported versus reproduced results
+## 3. Reported Versus Reproduced Results
 
 Two configurations were run from the same code (`--config replication` / `--config corrected`):
 
@@ -128,7 +128,7 @@ Notes on the table:
   in `tables/`, `figures/` and `data/`. Reproduced numbers are in `outputs/replication/` and
   `outputs/corrected/`.
 
-## 4. Methodological audit
+## 4. Methodological Audit
 
 Each item states what the original did (from documentation, or inferred from the published
 outputs), the evidence, the correction, and its measured impact (replication → corrected).
@@ -224,7 +224,7 @@ F1 0.287 → 0.270. Threshold-free metrics are unaffected.
   4 leaves, learning rate 0.03). A wider grid could change absolute AUROCs slightly.
 - **Medication variables mean "ever told to take" rather than "currently taking".**
 
-## 5. Symptom-dimension result: why it is not reproduced
+## 5. Symptom-Dimension Result: Why It Is Not Reproduced
 
 The documented method sets both dimension targets "to identical prevalence". With integer scores,
 the participants at the cut-off are tied, so the labels depend on how those ties are broken, and
@@ -251,7 +251,7 @@ configuration:
 The NEXT_STEPS document's claim that "label refinement recovers a statistically detectable vascular
 contribution in the affective dimension" should be withdrawn, or restated as not robust.
 
-## 6. What was executed, and what remains unverified
+## 6. What Was Executed, and What Remains Unverified
 
 **Executed successfully, December 2026:**
 
@@ -266,12 +266,12 @@ contribution in the affective dimension" should be withdrawn, or restated as not
 - the original Random Forest, Extra Trees and Bagging configurations;
 - why `current_drinker` was excluded;
 - the original symptom-dimension labelling;
-- whether `~/.claude-science` still holds the original kernel history.
+- whether the local application data folder still holds the original kernel history.
 
 Library versions differ slightly from the originals: XGBoost 3.4.1 against 3.4.2, shap 0.54.1
 against 0.51.0, pandas 3.0.5 against 3.1.2, NumPy 2.5.3 against 2.4.6.
 
-## 7. Clean-environment execution
+## 7. Clean-Environment Execution
 
 The repository was copied without `outputs/`, `data/raw/` or `.git` into an empty folder. A new
 virtual environment was built there from `requirements.txt` (Python 3.13), and then:
